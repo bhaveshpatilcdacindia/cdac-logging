@@ -1,0 +1,52 @@
+{
+  "name": "correlation-context",
+  "description": "Verify correlationId and contextual metadata propagation across scoped calls",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "INFO",
+      "correlationKey": "correlationId",
+      "processors": [
+        { "type": "correlation" }
+      ],
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    {
+      "logger": "com.cdac.api.Gateway",
+      "level": "INFO",
+      "context": { "correlationId": "req-555", "tenant": "cdac" },
+      "message": "Request received"
+    },
+    {
+      "logger": "com.cdac.api.Gateway",
+      "level": "INFO",
+      "message": "After scope exit"
+    }
+  ],
+  "expected": [
+    {
+      "level": "INFO",
+      "logger": "com.cdac.api.Gateway",
+      "message": "Request received",
+      "correlationId": "req-555",
+      "context": { "correlationId": "req-555", "tenant": "cdac" }
+    },
+    {
+      "level": "INFO",
+      "logger": "com.cdac.api.Gateway",
+      "message": "After scope exit",
+      "correlationId": null,
+      "context": {}
+    }
+  ]
+}

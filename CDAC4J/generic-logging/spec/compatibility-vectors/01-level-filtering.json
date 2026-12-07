@@ -1,0 +1,30 @@
+{
+  "name": "level-filtering",
+  "description": "Verify threshold filtering behavior across TRACE, DEBUG, INFO, WARN, ERROR, OFF",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "WARN",
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    { "logger": "com.cdac.Service", "level": "TRACE", "message": "t1" },
+    { "logger": "com.cdac.Service", "level": "DEBUG", "message": "d1" },
+    { "logger": "com.cdac.Service", "level": "INFO", "message": "i1" },
+    { "logger": "com.cdac.Service", "level": "WARN", "message": "w1" },
+    { "logger": "com.cdac.Service", "level": "ERROR", "message": "e1" }
+  ],
+  "expected": [
+    { "level": "WARN", "logger": "com.cdac.Service", "message": "w1" },
+    { "level": "ERROR", "logger": "com.cdac.Service", "message": "e1" }
+  ]
+}

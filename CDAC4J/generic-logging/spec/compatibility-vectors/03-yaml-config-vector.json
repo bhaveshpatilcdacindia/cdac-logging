@@ -1,0 +1,30 @@
+{
+  "name": "yaml-config-equivalence",
+  "description": "Verify identical YAML file produces equivalent formatted text output",
+  "yamlConfigFile": "03-yaml-config.yaml",
+  "operations": [
+    {
+      "logger": "com.cdac.auth.TokenService",
+      "level": "DEBUG",
+      "marker": "SECURITY",
+      "context": { "correlationId": "cid-yaml-1" },
+      "message": "Issued token for {}",
+      "args": ["alice"]
+    },
+    {
+      "logger": "com.cdac.orders.OrderService",
+      "level": "DEBUG",
+      "message": "Should be filtered out"
+    },
+    {
+      "logger": "com.cdac.orders.OrderService",
+      "level": "INFO",
+      "message": "Order {} created",
+      "args": [42]
+    }
+  ],
+  "expectedLines": [
+    "[DEBUG] com.cdac.auth.TokenService [SECURITY] [cid-yaml-1] - Issued token for alice",
+    "[INFO] com.cdac.orders.OrderService [] [] - Order 42 created"
+  ]
+}

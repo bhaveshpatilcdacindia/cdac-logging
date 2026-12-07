@@ -1,0 +1,36 @@
+{
+  "name": "logger-hierarchy",
+  "description": "Verify longest-prefix dotted logger name resolution",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "ERROR",
+      "loggers": {
+        "com.cdac": "INFO",
+        "com.cdac.db": "DEBUG"
+      },
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    { "logger": "com.cdac.db.UserRepo", "level": "DEBUG", "message": "db debug" },
+    { "logger": "com.cdac.db.UserRepo", "level": "TRACE", "message": "db trace dropped" },
+    { "logger": "com.cdac.web.Controller", "level": "DEBUG", "message": "web debug dropped" },
+    { "logger": "com.cdac.web.Controller", "level": "INFO", "message": "web info" },
+    { "logger": "org.other.Worker", "level": "INFO", "message": "other info dropped" },
+    { "logger": "org.other.Worker", "level": "ERROR", "message": "other error" }
+  ],
+  "expected": [
+    { "level": "DEBUG", "logger": "com.cdac.db.UserRepo", "message": "db debug" },
+    { "level": "INFO", "logger": "com.cdac.web.Controller", "message": "web info" },
+    { "level": "ERROR", "logger": "org.other.Worker", "message": "other error" }
+  ]
+}

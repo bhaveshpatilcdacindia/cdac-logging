@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdac.logging/schemas/config-schema.json",
+  "title": "CDAC Generic Logging Configuration",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "default": 1
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR", "OFF"],
+          "default": "INFO"
+        },
+        "correlationKey": {
+          "type": "string",
+          "default": "correlationId"
+        },
+        "loggers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR", "OFF"]
+          }
+        },
+        "processors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string" },
+              "redactKeys": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "mask": { "type": "string", "default": "***" }
+            }
+          }
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string" },
+              "marker": { "type": "string" },
+              "field": { "type": "string" },
+              "equals": { "type": "string" },
+              "mode": { "type": "string", "enum": ["ALLOW", "DENY"], "default": "ALLOW" }
+            }
+          }
+        },
+        "appenders": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string" },
+              "enabled": { "type": "boolean", "default": true },
+              "level": {
+                "type": "string",
+                "enum": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR", "OFF"]
+              },
+              "layout": {
+                "type": "string",
+                "default": "pattern"
+              },
+              "pattern": { "type": "string" },
+              "filePath": { "type": "string" },
+              "append": { "type": "boolean", "default": true },
+              "rollingPolicy": {
+                "type": "object",
+                "properties": {
+                  "maxFileSize": { "type": "string", "default": "10MB" },
+                  "maxHistory": { "type": "integer", "minimum": 1, "default": 5 },
+                  "fileNamePattern": { "type": "string" },
+                  "rollOnDate": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "rolling-file",
+  "description": "Verify size-based rolling file policy and maxHistory retention",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "INFO",
+      "appenders": {
+        "rolling": {
+          "type": "rolling-file",
+          "enabled": true,
+          "layout": "pattern",
+          "pattern": "[%level] %logger - %msg%n",
+          "filePath": "${OUT_DIR}/rolling.log",
+          "rollingPolicy": {
+            "maxFileSize": "150B",
+            "maxHistory": 2,
+            "fileNamePattern": "${OUT_DIR}/rolling-%i.log"
+          }
+        }
+      }
+    }
+  },
+  "operations": [
+    { "logger": "RollTest", "level": "INFO", "message": "Event number 01 - padding text to trigger rollover" },
+    { "logger": "RollTest", "level": "INFO", "message": "Event number 02 - padding text to trigger rollover" },
+    { "logger": "RollTest", "level": "INFO", "message": "Event number 03 - padding text to trigger rollover" },
+    { "logger": "RollTest", "level": "INFO", "message": "Event number 04 - padding text to trigger rollover" },
+    { "logger": "RollTest", "level": "INFO", "message": "Event number 05 - padding text to trigger rollover" }
+  ],
+  "expectedFiles": {
+    "activeFile": "rolling.log",
+    "maxBackups": 2,
+    "expectedBackupFiles": ["rolling-1.log", "rolling-2.log"],
+    "forbiddenBackupFiles": ["rolling-3.log"],
+    "totalExpectedEvents": 5
+  }
+}

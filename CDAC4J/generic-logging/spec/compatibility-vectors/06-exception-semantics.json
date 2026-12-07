@@ -1,0 +1,40 @@
+{
+  "name": "exception-semantics",
+  "description": "Verify normalized error.type, error.message, and non-empty stacktrace in JSON output",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "INFO",
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    {
+      "logger": "com.cdac.storage.BlobStore",
+      "level": "ERROR",
+      "message": "Failed to upload object {}",
+      "args": ["report.pdf"],
+      "errorMessage": "disk quota exceeded"
+    }
+  ],
+  "expected": [
+    {
+      "level": "ERROR",
+      "logger": "com.cdac.storage.BlobStore",
+      "message": "Failed to upload object report.pdf",
+      "error": {
+        "message": "disk quota exceeded",
+        "requireType": true,
+        "requireStacktrace": true
+      }
+    }
+  ]
+}

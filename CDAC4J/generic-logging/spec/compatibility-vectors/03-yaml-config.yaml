@@ -1,0 +1,14 @@
+schemaVersion: 1
+logging:
+  level: INFO
+  correlationKey: correlationId
+  loggers:
+    com.cdac.auth: DEBUG
+  appenders:
+    file:
+      type: file
+      enabled: true
+      layout: pattern
+      pattern: "[%level] %logger [%marker] [%correlationId] - %msg%n"
+      filePath: "${OUT_DIR}/output.log"
+      append: false

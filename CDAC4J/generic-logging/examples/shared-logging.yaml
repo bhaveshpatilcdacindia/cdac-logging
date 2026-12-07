@@ -1,0 +1,24 @@
+schemaVersion: 1
+logging:
+  level: INFO
+  correlationKey: correlationId
+  loggers:
+    com.cdac.example.auth: DEBUG
+  processors:
+    - type: correlation
+  appenders:
+    console:
+      type: console
+      enabled: true
+      level: INFO
+      layout: pattern
+      pattern: "%d{yyyy-MM-dd HH:mm:ss} [%level] [%thread] %logger [%correlationId] - %msg%n"
+    audit:
+      type: rolling-file
+      enabled: true
+      level: DEBUG
+      layout: json
+      filePath: logs/shared-events.jsonl
+      rollingPolicy:
+        maxFileSize: 1MB
+        maxHistory: 3

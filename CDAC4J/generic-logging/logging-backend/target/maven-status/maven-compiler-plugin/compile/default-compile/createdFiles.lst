@@ -1,0 +1,15 @@
+com\cdac\logging\backend\handler\BackendLogEventHandler.class
+com\cdac\logging\backend\layout\PatternLayout$TokenWriter.class
+com\cdac\logging\backend\GenericLoggingProvider.class
+com\cdac\logging\backend\appender\RollingFileAppender.class
+com\cdac\logging\backend\layout\Layout.class
+com\cdac\logging\backend\config\PluginRegistry.class
+com\cdac\logging\backend\formatter\MessageFormatter.class
+com\cdac\logging\backend\handler\BackendLogEventHandler$AppenderBinding.class
+com\cdac\logging\backend\layout\PatternLayout.class
+com\cdac\logging\backend\appender\Appender.class
+com\cdac\logging\backend\layout\JsonLayout.class
+com\cdac\logging\backend\appender\FileAppender.class
+com\cdac\logging\backend\appender\ConsoleAppender.class
+com\cdac\logging\backend\config\BackendConfigurer.class
+com\cdac\logging\backend\appender\RollingPolicy.class

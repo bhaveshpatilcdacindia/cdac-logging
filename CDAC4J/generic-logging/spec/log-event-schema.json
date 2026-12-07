@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdac.logging/schemas/log-event-schema.json",
+  "title": "CDAC Canonical LogEvent JSON Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "timestamp",
+    "level",
+    "logger",
+    "message",
+    "runtime"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC RFC-3339 timestamp ending in Z"
+    },
+    "level": {
+      "type": "string",
+      "enum": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR"]
+    },
+    "logger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "type": "string"
+    },
+    "template": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "marker": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "error": {
+      "type": "object",
+      "required": ["type", "message"],
+      "properties": {
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "stacktrace": { "type": "string" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["language", "thread"],
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["java", "python", "go"]
+        },
+        "thread": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\appender\Appender.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\appender\ConsoleAppender.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\appender\FileAppender.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\appender\RollingFileAppender.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\appender\RollingPolicy.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\config\BackendConfigurer.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\config\PluginRegistry.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\formatter\MessageFormatter.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\GenericLoggingProvider.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\handler\BackendLogEventHandler.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\layout\JsonLayout.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\layout\Layout.java
+N:\CDAC4J\generic-logging\logging-backend\src\main\java\com\cdac\logging\backend\layout\PatternLayout.java

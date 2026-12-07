@@ -1,0 +1,48 @@
+{
+  "name": "structured-json",
+  "description": "Verify canonical JSON LogEvent schema output for structured logging",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "INFO",
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    {
+      "logger": "com.cdac.payment.Checkout",
+      "level": "INFO",
+      "marker": "BILLING",
+      "message": "Charged {} cents for order {}",
+      "args": [1999, "ord-77"],
+      "fields": {
+        "orderId": "ord-77",
+        "amountCents": 1999,
+        "retry": false
+      }
+    }
+  ],
+  "expected": [
+    {
+      "schemaVersion": "1.0",
+      "level": "INFO",
+      "logger": "com.cdac.payment.Checkout",
+      "message": "Charged 1999 cents for order ord-77",
+      "template": "Charged {} cents for order {}",
+      "marker": "BILLING",
+      "fields": {
+        "orderId": "ord-77",
+        "amountCents": 1999,
+        "retry": false
+      }
+    }
+  ]
+}

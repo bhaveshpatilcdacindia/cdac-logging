@@ -1,0 +1,53 @@
+{
+  "name": "filters-and-processors",
+  "description": "Verify redact processor and marker/field filter rules produce equivalent results",
+  "config": {
+    "schemaVersion": 1,
+    "logging": {
+      "level": "INFO",
+      "processors": [
+        { "type": "correlation" },
+        { "type": "redact", "redactKeys": ["password", "token"], "mask": "***" }
+      ],
+      "filters": [
+        { "type": "level" },
+        { "type": "marker", "marker": "DROP_ME", "mode": "DENY" }
+      ],
+      "appenders": {
+        "file": {
+          "type": "file",
+          "enabled": true,
+          "layout": "json",
+          "filePath": "${OUT_DIR}/events.jsonl",
+          "append": false
+        }
+      }
+    }
+  },
+  "operations": [
+    {
+      "logger": "com.cdac.Auth",
+      "level": "INFO",
+      "marker": "DROP_ME",
+      "message": "Noise event"
+    },
+    {
+      "logger": "com.cdac.Auth",
+      "level": "INFO",
+      "marker": "AUDIT",
+      "context": { "correlationId": "c-789" },
+      "message": "User login attempt",
+      "fields": { "username": "bob", "password": "secret-password" }
+    }
+  ],
+  "expected": [
+    {
+      "level": "INFO",
+      "logger": "com.cdac.Auth",
+      "marker": "AUDIT",
+      "correlationId": "c-789",
+      "message": "User login attempt",
+      "fields": { "username": "bob", "password": "***" }
+    }
+  ]
+}

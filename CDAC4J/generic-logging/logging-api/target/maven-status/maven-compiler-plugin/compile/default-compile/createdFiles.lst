@@ -1,0 +1,16 @@
+com\cdac\logging\LoggerFactory$NopLoggingProvider.class
+com\cdac\logging\Logger$NoopLogBuilder.class
+com\cdac\logging\LogEvent.class
+com\cdac\logging\LogBuilder.class
+com\cdac\logging\LogLevel.class
+com\cdac\logging\spi\ContextProvider.class
+com\cdac\logging\LoggerFactory$NopLogger.class
+com\cdac\logging\Marker.class
+com\cdac\logging\MDC$CloseableEntry.class
+com\cdac\logging\LoggerFactory.class
+com\cdac\logging\Logger.class
+com\cdac\logging\Logger$DefaultFluentLogBuilder.class
+com\cdac\logging\MDC.class
+com\cdac\logging\spi\LoggingProvider.class
+com\cdac\logging\exception\LoggingException.class
+com\cdac\logging\Logger$1.class
